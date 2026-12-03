@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ödevlerim — SIDEL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="odevler.css">
+
+</head>
+
+
+<body>
+
+<div class="page-shell">
+
+
+    <!-- ÜST MENÜ -->
+
+    <header class="assignment-hero">
+
+        <nav class="navbar">
+
+            <a class="brand" href="index.html">
+                SIDEL<span>.</span>
+            </a>
+
+            <button class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="nav-links">
+
+                <a href="index.html#hakkimda">Hakkımda</a>
+
+                <a href="index.html#yazilar">Yazılar</a>
+
+                <a href="odevler.html">Ödevler</a>
+
+                <a href="index.html#kesfet">Keşfet</a>
+
+                <a href="index.html#iletisim">İletişim</a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- SAYFA BAŞLIĞI -->
+
+        <div class="assignment-hero-content">
+
+            <p class="eyebrow">
+                SIDEL • AKADEMİK ARŞİV
+            </p>
+
+            <h1>
+                Ödevlerim<span>.</span>
+            </h1>
+
+            <p>
+                Derslerim, projelerim ve akademik çalışmalarım.
+                Öğrenme yolculuğumun dijital arşivi.
+            </p>
+
+        </div>
+
+    </header>
+
+
+
+    <main>
+
+
+        <!-- ÖDEVLER -->
+
+        <section class="assignment-main">
+
+            <div class="assignment-heading">
+
+                <div>
+
+                    <p class="eyebrow green">
+                        ÇALIŞMA ARŞİVİ
+                    </p>
+
+                    <h2>
+                        Bütün çalışmalarım.
+                    </h2>
+
+                    <p class="assignment-description">
+                        Derslerime ait ödevleri ve projeleri burada
+                        bulabilirsin.
+                    </p>
+
+                </div>
+
+                <div class="archive-icon">
+                    ✳
+                </div>
+
+            </div>
+
+
+            <div id="assignmentList" class="assignment-grid">
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        ♧
+                    </div>
+
+                    <h3>
+                        Ödevler yükleniyor...
+                    </h3>
+
+                    <p>
+                        Arşiv kontrol ediliyor.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- YÖNETİCİ PANELİ -->
+
+        <section class="admin-panel" id="adminPanel" hidden>
+
+            <div class="admin-header">
+
+                <div>
+
+                    <p class="eyebrow green">
+                        SIDEL • YÖNETİM
+                    </p>
+
+                    <h2>
+                        Yönetici paneli.
+                    </h2>
+
+                    <p>
+                        Yeni ödevler ekleyebilir ve mevcut
+                        ödevleri yönetebilirsin.
+                    </p>
+
+                </div>
+
+                <button id="logoutButton" class="logout-button">
+                    Oturumu kapat
+                </button>
+
+            </div>
+
+
+
+            <!-- ÖDEV YÜKLEME -->
+
+            <form id="assignmentForm" class="upload-form">
+
+                <h3>
+                    Yeni ödev ekle
+                </h3>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="assignmentTitle">
+                            Ödev başlığı
+                        </label>
+
+                        <input
+                            type="text"
+                            id="assignmentTitle"
+                            placeholder="Örn: Matrisler ve Determinantlar"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="assignmentCourse">
+                            Ders adı
+                        </label>
+
+                        <input
+                            type="text"
+                            id="assignmentCourse"
+                            placeholder="Örn: Lineer Cebir"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="assignmentDescription">
+                        Açıklama
+                    </label>
+
+                    <textarea
+                        id="assignmentDescription"
+                        placeholder="Ödev hakkında kısa bir açıklama..."
+                        rows="4"
+                    ></textarea>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="assignmentFile">
+                        Ödev dosyası
+                    </label>
+
+                    <input
+                        type="file"
+                        id="assignmentFile"
+                        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.png,.jpg,.jpeg"
+                        required
+                    >
+
+                    <small>
+                        PDF, Word, PowerPoint, Excel ve görsel dosyaları.
+                        Maksimum 20 MB.
+                    </small>
+
+                </div>
+
+
+
+                <button type="submit" class="upload-button">
+
+                    <span>＋</span>
+
+                    Ödevi GitHub'a yükle
+
+                </button>
+
+
+                <p id="uploadMessage" class="upload-message"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- GITHUB TOKEN GİRİŞİ -->
+
+    <div class="modal-backdrop" id="passwordModal" hidden>
+
+        <div class="modal-card">
+
+            <button class="modal-close" id="closeModal">
+                ×
+            </button>
+
+            <div class="lock-icon">
+                ♧
+            </div>
+
+            <p class="eyebrow green">
+                SIDEL • GÜVENLİ GİRİŞ
+            </p>
+
+            <h2>
+                Yönetici girişi.
+            </h2>
+
+            <p>
+                GitHub erişim anahtarını girerek
+                yönetici paneline ulaşabilirsin.
+            </p>
+
+
+            <form id="passwordForm">
+
+                <input
+                    type="password"
+                    id="githubToken"
+                    placeholder="GitHub erişim anahtarın"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" class="upload-button">
+                    Giriş yap
+                </button>
+
+                <p id="passwordError"
+                   class="password-error"
+                   role="status"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <a class="brand" href="index.html">
+            SIDEL<span>.</span>
+        </a>
+
+        <p>
+            © 2026 — Merakla hazırlandı.
+        </p>
+
+        <a href="#" class="back-top">
+            Yukarı çık ↑
+        </a>
+
+    </footer>
+
+
+</div>
+
+
+<script src="script.js"></script>
+
+<script src="odevler.js"></script>
+
+</body>
+
+</html>

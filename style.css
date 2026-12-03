@@ -1,0 +1,689 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --cream: #f7f4e8;
+    --ink: #1d2b19;
+    --green: #29491e;
+    --muted: #77786b;
+}
+
+html {
+    scroll-behavior: smooth;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    min-width: 320px;
+    background: #dce2cd;
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ANA YAPI */
+
+.page-shell {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--cream);
+    overflow: hidden;
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    position: relative;
+    color: #fffdf2;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(13,28,14,.78),
+            rgba(18,37,16,.23)
+        ),
+        url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=85")
+        center/cover;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    height: 82px;
+    margin: 24px 5.5%;
+    padding: 0 27px;
+
+    border-radius: 50px;
+
+    background: rgba(250,248,235,.94);
+    color: #26351f;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.brand span {
+    color: #82915c;
+}
+
+.nav-links {
+    display: flex;
+    gap: clamp(20px, 4vw, 48px);
+    font-size: 12px;
+}
+
+.nav-links a {
+    transition: opacity .2s;
+}
+
+.nav-links a:hover {
+    opacity: .55;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+
+/* HERO İÇERİĞİ */
+
+.hero-content {
+    width: min(650px, 82%);
+    margin: auto 10% 100px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin: 0 0 18px;
+}
+
+.hero h1 {
+    font: 400 clamp(48px, 7vw, 82px)/1.02 "Playfair Display", serif;
+    margin: 0 0 22px;
+    letter-spacing: -2px;
+}
+
+h1 em,
+h2 em {
+    font-weight: 400;
+}
+
+.hero-copy {
+    max-width: 390px;
+    color: #e5e6d9;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.pill-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 26px;
+
+    padding: 14px 22px;
+    border-radius: 40px;
+
+    background: var(--cream);
+    color: var(--ink);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: transform .2s, background .2s;
+}
+
+.pill-button:hover {
+    transform: translateY(-3px);
+    background: white;
+}
+
+.pill-button span {
+    font-size: 17px;
+}
+
+.hero-note {
+    position: absolute;
+    right: 6%;
+    bottom: 28px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #e2e5d5;
+}
+
+
+/* GENEL BÖLÜMLER */
+
+.section-pad {
+    padding: 100px 9%;
+}
+
+.green {
+    color: #63794b;
+}
+
+
+/* HAKKIMDA */
+
+.intro {
+    text-align: center;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.intro h2,
+.section-top h2,
+.contact h2 {
+    font: 400 clamp(38px, 5vw, 56px)/1.1 "Playfair Display", serif;
+    margin: 0 0 20px;
+}
+
+.intro-text {
+    max-width: 610px;
+    margin: 0 auto;
+
+    color: #66695d;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.intro-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    margin-top: 28px;
+
+    font-size: 11px;
+    color: #73796a;
+}
+
+.intro-links a {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.intro-links a span {
+    margin-left: 8px;
+}
+
+.tiny-divider {
+    width: 1px;
+    height: 18px;
+    background: #d4d4c5;
+}
+
+
+/* KATEGORİ PANELİ */
+
+.feature-panel {
+    background: var(--green);
+    color: #f8f5e9;
+
+    border-radius: 110px 110px 0 0;
+
+    padding: 80px 10% 92px;
+}
+
+.feature-heading {
+    text-align: center;
+}
+
+.eyebrow.light {
+    color: #bdc9a8;
+}
+
+.feature-heading h2 {
+    font: 400 clamp(43px, 6vw, 67px)/1.05 "Playfair Display", serif;
+    margin: 0 0 62px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 45px 30px;
+    text-align: center;
+}
+
+.feature-icon {
+    display: inline-grid;
+    place-items: center;
+
+    width: 54px;
+    height: 54px;
+
+    border: 1px solid #dce5cc;
+    border-radius: 50%;
+
+    font: 30px "Playfair Display", serif;
+
+    margin-bottom: 15px;
+}
+
+.feature-item h3 {
+    font-size: 13px;
+    margin: 0 0 8px;
+    font-weight: 600;
+}
+
+.feature-item p {
+    color: #d3dcc8;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0 auto;
+    max-width: 160px;
+}
+
+
+/* BLOG YAZILARI */
+
+.posts {
+    padding-top: 100px;
+    padding-bottom: 110px;
+}
+
+.section-top {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 42px;
+}
+
+.section-top h2 {
+    margin: 0;
+}
+
+.text-link {
+    font-size: 12px;
+    font-weight: 700;
+    padding-bottom: 8px;
+}
+
+.text-link span {
+    margin-left: 10px;
+}
+
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.post-image {
+    height: 245px;
+    border-radius: 14px;
+
+    display: flex;
+    align-items: end;
+    padding: 18px;
+
+    background-size: cover;
+    background-position: center;
+
+    overflow: hidden;
+
+    transition: filter .25s;
+}
+
+.post-image:hover {
+    filter: brightness(.85);
+}
+
+.post-image span {
+    background: #f7f4e8e8;
+    color: #26351f;
+
+    border-radius: 30px;
+    padding: 8px 12px;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+
+/* BLOG GÖRSELLERİ */
+
+.image-one {
+    background-image: url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80");
+}
+
+.image-two {
+    background-image: url("https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80");
+}
+
+.image-three {
+    background-image: url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80");
+}
+
+.post-meta {
+    color: #858779;
+    font-size: 9px;
+    letter-spacing: 1.1px;
+    margin: 22px 0 12px;
+}
+
+.post-card h3 {
+    font: 500 23px/1.25 "Playfair Display", serif;
+    margin: 0 0 12px;
+}
+
+.post-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #747568;
+    min-height: 66px;
+    margin: 0 0 18px;
+}
+
+.read-more {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.read-more span {
+    margin-left: 8px;
+}
+
+
+/* ALINTI */
+
+.quote-band {
+    background: #e9eadb;
+    padding: 62px 20px;
+    text-align: center;
+}
+
+.quote-band p {
+    font: italic 400 clamp(25px, 4vw, 38px) "Playfair Display", serif;
+    margin: 0 0 15px;
+}
+
+.quote-band span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #747b65;
+}
+
+
+/* İLETİŞİM */
+
+.contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.contact h2 {
+    margin-bottom: 12px;
+}
+
+.contact p:not(.eyebrow) {
+    max-width: 470px;
+    color: #737568;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.dark-button {
+    background: var(--green);
+    color: white;
+    flex-shrink: 0;
+}
+
+.dark-button:hover {
+    background: #3b5d2e;
+}
+
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 28px 9%;
+
+    border-top: 1px solid #e3e1d4;
+}
+
+.footer .brand {
+    font-size: 19px;
+}
+
+.footer p,
+.back-top {
+    font-size: 10px;
+    color: #77796d;
+}
+
+.back-top {
+    font-weight: 700;
+}
+
+
+/* BÜYÜK EKRANLAR */
+
+@media (min-width: 1500px) {
+
+    .hero {
+        min-height: min(780px, 78vh);
+    }
+
+    .hero-content {
+        margin-left: 12%;
+    }
+
+    .section-pad {
+        padding-left: 12%;
+        padding-right: 12%;
+    }
+
+    .feature-panel {
+        padding-left: 13%;
+        padding-right: 13%;
+    }
+
+}
+
+
+/* TABLET VE ORTA BOY EKRANLAR */
+
+@media (min-width: 761px) and (max-width: 1100px) {
+
+    .hero {
+        min-height: 590px;
+    }
+
+    .navbar {
+        margin-left: 4%;
+        margin-right: 4%;
+        padding: 0 22px;
+    }
+
+    .nav-links {
+        gap: 22px;
+    }
+
+    .section-pad {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .post-grid {
+        gap: 18px;
+    }
+
+    .post-image {
+        height: 205px;
+    }
+
+}
+
+
+/* TELEFON VE KÜÇÜK EKRANLAR */
+
+@media (max-width: 760px) {
+
+    .hero {
+        min-height: 620px;
+    }
+
+    .navbar {
+        margin: 14px 4%;
+        height: 66px;
+        padding: 0 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+        z-index: 5;
+
+        top: 88px;
+        left: 5%;
+        right: 5%;
+
+        padding: 20px;
+
+        border-radius: 18px;
+
+        background: var(--cream);
+
+        flex-direction: column;
+        gap: 18px;
+
+        box-shadow: 0 12px 30px #0002;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .hero-content {
+        margin: auto 8% 100px;
+        width: 84%;
+    }
+
+    .hero h1 {
+        font-size: clamp(46px, 12vw, 68px);
+    }
+
+    .section-pad {
+        padding: 72px 7%;
+    }
+
+    .feature-panel {
+        border-radius: 65px 65px 0 0;
+        padding: 65px 8%;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px 18px;
+    }
+
+    .feature-heading h2 {
+        margin-bottom: 45px;
+    }
+
+    .post-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .post-image {
+        height: 260px;
+    }
+
+    .post-card p {
+        min-height: 0;
+    }
+
+    .section-top {
+        align-items: start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .contact {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .footer {
+        padding: 24px 7%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+}
+
+
+/* ÇOK KÜÇÜK TELEFONLAR */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .feature-grid {
+        gap: 28px 10px;
+    }
+
+    .post-image {
+        height: 210px;
+    }
+
+    .intro-links {
+        flex-direction: column;
+    }
+
+    .tiny-divider {
+        display: none;
+    }
+
+}

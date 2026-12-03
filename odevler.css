@@ -1,0 +1,820 @@
+/* GENEL */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ÖDEV SAYFASI HERO */
+
+.assignment-hero {
+
+    min-height: 430px;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(26,52,21,.96),
+            rgba(49,78,34,.84)
+        );
+
+    color: #f8f5e9;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.assignment-hero-content {
+
+    width: min(750px, 85%);
+
+    margin: auto 10% 85px;
+
+}
+
+
+.assignment-hero-content h1 {
+
+    font: 400 clamp(55px, 8vw, 90px)/1.05 "Playfair Display", serif;
+
+    margin: 0 0 22px;
+
+}
+
+
+.assignment-hero-content h1 span {
+
+    color: #c4d0a6;
+
+}
+
+
+.assignment-hero-content p:not(.eyebrow) {
+
+    color: #dce4d3;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    max-width: 440px;
+
+}
+
+
+/* ÖDEVLER ANA ALANI */
+
+.assignment-main {
+
+    padding: 100px 9% 120px;
+
+    max-width: 1500px;
+
+    margin: auto;
+
+}
+
+
+.assignment-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 50px;
+
+}
+
+
+.assignment-heading h2 {
+
+    font: 400 clamp(35px, 5vw, 54px) "Playfair Display", serif;
+
+    margin: 0 0 15px;
+
+}
+
+
+.assignment-description {
+
+    font-size: 13px;
+
+    color: #77786b;
+
+}
+
+
+.archive-icon {
+
+    width: 90px;
+
+    height: 90px;
+
+    border-radius: 50%;
+
+    background: #e8eadb;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 42px;
+
+    color: var(--green);
+
+}
+
+
+/* ÖDEV KARTLARI */
+
+.assignment-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+}
+
+
+.assignment-card {
+
+    background: #fffef7;
+
+    border: 1px solid #e8e7d9;
+
+    border-radius: 18px;
+
+    padding: 27px;
+
+    transition: .25s;
+
+    position: relative;
+
+}
+
+
+.assignment-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 15px 35px #26351f12;
+
+}
+
+
+.assignment-category {
+
+    display: inline-block;
+
+    background: #e8eddd;
+
+    color: #405d31;
+
+    padding: 8px 13px;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    margin-bottom: 20px;
+
+}
+
+
+.assignment-card h3 {
+
+    font: 500 23px "Playfair Display", serif;
+
+    margin: 0 0 12px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.assignment-card p {
+
+    color: #77786b;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.assignment-date {
+
+    color: #929486;
+
+    font-size: 10px;
+
+    margin-top: 20px;
+
+    display: block;
+
+}
+
+
+.download-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 22px;
+
+    background: var(--green);
+
+    color: white;
+
+    border-radius: 30px;
+
+    padding: 12px 17px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    transition: .2s;
+
+}
+
+
+.download-link:hover {
+
+    background: #496a38;
+
+}
+
+
+/* BOŞ ARŞİV */
+
+.empty-state {
+
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 80px 20px;
+
+    background: #eeeee3;
+
+    border-radius: 20px;
+
+}
+
+
+.empty-icon {
+
+    font-size: 45px;
+
+    color: #73865b;
+
+    margin-bottom: 15px;
+
+}
+
+
+.empty-state h3 {
+
+    font: 400 25px "Playfair Display", serif;
+
+}
+
+
+.empty-state p {
+
+    color: #858779;
+
+    font-size: 12px;
+
+}
+
+
+/* YÖNETİCİ PANELİ */
+
+.admin-panel {
+
+    background: #e9ecdf;
+
+    padding: 80px 9%;
+
+}
+
+
+.admin-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 45px;
+
+}
+
+
+.admin-header h2 {
+
+    font: 400 clamp(32px, 5vw, 48px) "Playfair Display", serif;
+
+    margin: 0 0 15px;
+
+}
+
+
+.admin-header p:not(.eyebrow) {
+
+    color: #77786b;
+
+    font-size: 13px;
+
+}
+
+
+.logout-button {
+
+    border: 1px solid #b7bea9;
+
+    border-radius: 30px;
+
+    padding: 12px 18px;
+
+    background: transparent;
+
+    color: #304b26;
+
+    cursor: pointer;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+.logout-button:hover {
+
+    background: #dce3d2;
+
+}
+
+
+/* DOSYA YÜKLEME FORMU */
+
+.upload-form {
+
+    background: #fffef7;
+
+    padding: 40px;
+
+    border-radius: 20px;
+
+    max-width: 900px;
+
+}
+
+
+.upload-form h3 {
+
+    font: 400 28px "Playfair Display", serif;
+
+    margin: 0 0 30px;
+
+}
+
+
+.form-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+}
+
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    margin-bottom: 23px;
+
+}
+
+
+.form-group label {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    margin-bottom: 10px;
+
+}
+
+
+.form-group input,
+
+.form-group textarea {
+
+    width: 100%;
+
+    border: 1px solid #dedfd1;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    background: #faf9f2;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    color: #26351f;
+
+    outline: none;
+
+}
+
+
+.form-group input:focus,
+
+.form-group textarea:focus {
+
+    border-color: #748c5d;
+
+}
+
+
+.form-group textarea {
+
+    resize: vertical;
+
+}
+
+
+.form-group small {
+
+    color: #888b7d;
+
+    font-size: 10px;
+
+    margin-top: 10px;
+
+}
+
+
+.upload-button {
+
+    border: none;
+
+    background: var(--green);
+
+    color: white;
+
+    padding: 15px 24px;
+
+    border-radius: 30px;
+
+    font-weight: 700;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+
+.upload-button:hover {
+
+    background: #496a38;
+
+    transform: translateY(-2px);
+
+}
+
+
+.upload-button span {
+
+    font-size: 17px;
+
+    margin-right: 8px;
+
+}
+
+
+.upload-message {
+
+    font-size: 12px;
+
+    margin-top: 15px;
+
+    color: #3d682f;
+
+}
+
+
+/* ÖDEV SİLME BUTONU */
+
+.delete-button {
+
+    margin-left: 10px;
+
+    border: 1px solid #c9b9ad;
+
+    color: #94543f;
+
+    background: transparent;
+
+    border-radius: 30px;
+
+    padding: 11px 14px;
+
+    cursor: pointer;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+/* ŞİFRE MODALI */
+
+.modal-backdrop {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    background: rgba(12, 23, 10, .72);
+
+    backdrop-filter: blur(7px);
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 20px;
+
+}
+
+
+.modal-card {
+
+    width: min(430px, 100%);
+
+    background: var(--cream);
+
+    padding: 45px 35px;
+
+    border-radius: 22px;
+
+    text-align: center;
+
+    position: relative;
+
+    box-shadow: 0 25px 80px #0003;
+
+}
+
+
+.modal-close {
+
+    position: absolute;
+
+    right: 20px;
+
+    top: 15px;
+
+    border: none;
+
+    background: transparent;
+
+    font-size: 27px;
+
+    color: #56624c;
+
+    cursor: pointer;
+
+}
+
+
+.lock-icon {
+
+    font-size: 38px;
+
+    color: var(--green);
+
+    margin-bottom: 15px;
+
+}
+
+
+.modal-card h2 {
+
+    font: 400 34px "Playfair Display", serif;
+
+    margin: 0 0 12px;
+
+}
+
+
+.modal-card > p:not(.eyebrow) {
+
+    font-size: 12px;
+
+    color: #77786b;
+
+    margin-bottom: 25px;
+
+}
+
+
+.modal-card input {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: 1px solid #dadccd;
+
+    border-radius: 10px;
+
+    background: white;
+
+    outline: none;
+
+    margin-bottom: 15px;
+
+    font-family: inherit;
+
+}
+
+
+.modal-card input:focus {
+
+    border-color: #748c5d;
+
+}
+
+
+.modal-card .upload-button {
+
+    width: 100%;
+
+}
+
+
+.password-error {
+
+    color: #b44a3c;
+
+    font-size: 11px;
+
+    margin-top: 15px;
+
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    .assignment-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* TELEFON */
+
+@media (max-width: 760px) {
+
+    .assignment-hero {
+
+        min-height: 390px;
+
+    }
+
+    .assignment-hero-content {
+
+        margin: auto 8% 75px;
+
+        width: 84%;
+
+    }
+
+    .assignment-main {
+
+        padding: 70px 7%;
+
+    }
+
+    .assignment-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .assignment-heading {
+
+        align-items: start;
+
+    }
+
+    .archive-icon {
+
+        width: 55px;
+
+        height: 55px;
+
+        font-size: 28px;
+
+    }
+
+    .admin-panel {
+
+        padding: 60px 7%;
+
+    }
+
+    .admin-header {
+
+        align-items: start;
+
+        flex-direction: column;
+
+    }
+
+    .upload-form {
+
+        padding: 25px 20px;
+
+    }
+
+    .form-row {
+
+        grid-template-columns: 1fr;
+
+        gap: 0;
+
+    }
+
+    .modal-card {
+
+        padding: 40px 25px;
+
+    }
+
+}
+
+
+/* KÜÇÜK TELEFON */
+
+@media (max-width: 380px) {
+
+    .assignment-hero-content h1 {
+
+        font-size: 48px;
+
+    }
+
+    .assignment-heading h2 {
+
+        font-size: 32px;
+
+    }
+
+}
