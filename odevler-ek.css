@@ -1,0 +1,236 @@
+/* =========================================
+   SIDEL BLOG - EK ÖZELLİKLER
+========================================= */
+
+
+/* İSTATİSTİK KARTLARI */
+
+.archive-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-bottom: 28px;
+
+}
+
+
+.stat-card {
+
+    padding: 22px 24px;
+
+    border: 1px solid #e8e7d9;
+
+    border-radius: 16px;
+
+    background: #fffef7;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    transition: .25s;
+
+}
+
+
+.stat-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 12px 30px #26351f12;
+
+}
+
+
+.stat-card span {
+
+    color: #77786b;
+
+    font-size: 11px;
+
+}
+
+
+.stat-card strong {
+
+    color: var(--green);
+
+    font: 500 29px "Playfair Display", serif;
+
+}
+
+
+/* ARAMA VE FİLTRE */
+
+.archive-toolbar {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 230px;
+
+    gap: 14px;
+
+    margin-bottom: 28px;
+
+}
+
+
+.search-box,
+.filter-box {
+
+    min-height: 52px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 0 16px;
+
+    border: 1px solid #dedfd1;
+
+    border-radius: 12px;
+
+    background: #fffef7;
+
+    color: #77786b;
+
+    transition: .2s;
+
+}
+
+
+.search-box:focus-within,
+.filter-box:focus-within {
+
+    border-color: #748c5d;
+
+    box-shadow: 0 0 0 3px #748c5d15;
+
+}
+
+
+.search-box span {
+
+    font-size: 25px;
+
+}
+
+
+.search-box input,
+.filter-box select {
+
+    width: 100%;
+
+    min-width: 0;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #26351f;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+}
+
+
+.filter-box span {
+
+    white-space: nowrap;
+
+    font-size: 11px;
+
+}
+
+
+/* DÜZENLE BUTONU */
+
+.edit-button {
+
+    margin-top: 22px;
+
+    margin-left: 8px;
+
+    border: 1px solid #9eae8c;
+
+    color: #405d31;
+
+    background: transparent;
+
+    border-radius: 30px;
+
+    padding: 11px 14px;
+
+    cursor: pointer;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    transition: .2s;
+
+}
+
+
+.edit-button:hover {
+
+    background: #e8eddd;
+
+}
+
+
+/* SİLME BUTONU */
+
+.delete-button {
+
+    margin-top: 22px;
+
+}
+
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 760px) {
+
+    .archive-stats {
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+    }
+
+
+    .stat-card {
+
+        padding: 17px 20px;
+
+    }
+
+
+    .stat-card strong {
+
+        font-size: 25px;
+
+    }
+
+
+    .archive-toolbar {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

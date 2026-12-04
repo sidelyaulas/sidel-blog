@@ -2,32 +2,24 @@
 <html lang="tr">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Ödevlerim — SIDEL</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
-
     <link rel="stylesheet" href="odevler.css">
-
+    <link rel="stylesheet" href="odevler-ek.css">
 </head>
-
 
 <body>
 
 <div class="page-shell">
-
-
-    <!-- ÜST MENÜ -->
 
     <header class="assignment-hero">
 
@@ -42,23 +34,14 @@
             </button>
 
             <div class="nav-links">
-
                 <a href="index.html#hakkimda">Hakkımda</a>
-
                 <a href="index.html#yazilar">Yazılar</a>
-
                 <a href="odevler.html">Ödevler</a>
-
                 <a href="index.html#kesfet">Keşfet</a>
-
                 <a href="index.html#iletisim">İletişim</a>
-
             </div>
 
         </nav>
-
-
-        <!-- SAYFA BAŞLIĞI -->
 
         <div class="assignment-hero-content">
 
@@ -79,12 +62,7 @@
 
     </header>
 
-
-
     <main>
-
-
-        <!-- ÖDEVLER -->
 
         <section class="assignment-main">
 
@@ -92,50 +70,91 @@
 
                 <div>
 
-                    <p class="eyebrow green">
-                        ÇALIŞMA ARŞİVİ
-                    </p>
+                    <p class="eyebrow green">ÇALIŞMA ARŞİVİ</p>
 
-                    <h2>
-                        Bütün çalışmalarım.
-                    </h2>
+                    <h2>Bütün çalışmalarım.</h2>
 
                     <p class="assignment-description">
-                        Derslerime ait ödevleri ve projeleri burada
-                        bulabilirsin.
+                        Derslerime ait ödevleri ve projeleri burada bulabilirsin.
                     </p>
 
                 </div>
 
-                <div class="archive-icon">
-                    ✳
-                </div>
+                <div class="archive-icon">✳</div>
 
             </div>
 
+
+            <!-- İSTATİSTİKLER -->
+
+            <section class="archive-stats">
+
+                <article class="stat-card">
+                    <span>Toplam çalışma</span>
+                    <strong id="statTotal">—</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Toplam dosya boyutu</span>
+                    <strong id="statSize">—</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Ders sayısı</span>
+                    <strong id="statCourses">—</strong>
+                </article>
+
+            </section>
+
+
+            <!-- ARAMA VE FİLTRELEME -->
+
+            <div class="archive-toolbar">
+
+                <label class="search-box" for="assignmentSearch">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="assignmentSearch"
+                        placeholder="Ödev, ders veya açıklama ara..."
+                        autocomplete="off"
+                    >
+
+                </label>
+
+
+                <label class="filter-box" for="courseFilter">
+
+                    <span>Derse göre</span>
+
+                    <select id="courseFilter">
+                        <option value="">Bütün dersler</option>
+                    </select>
+
+                </label>
+
+            </div>
+
+
+            <!-- ÖDEV LİSTESİ -->
 
             <div id="assignmentList" class="assignment-grid">
 
                 <div class="empty-state">
 
-                    <div class="empty-icon">
-                        ♧
-                    </div>
+                    <div class="empty-icon">♧</div>
 
-                    <h3>
-                        Ödevler yükleniyor...
-                    </h3>
+                    <h3>Ödevler yükleniyor...</h3>
 
-                    <p>
-                        Arşiv kontrol ediliyor.
-                    </p>
+                    <p>Arşiv kontrol ediliyor.</p>
 
                 </div>
 
             </div>
 
         </section>
-
 
 
         <!-- YÖNETİCİ PANELİ -->
@@ -146,17 +165,12 @@
 
                 <div>
 
-                    <p class="eyebrow green">
-                        SIDEL • YÖNETİM
-                    </p>
+                    <p class="eyebrow green">SIDEL • YÖNETİM</p>
 
-                    <h2>
-                        Yönetici paneli.
-                    </h2>
+                    <h2>Yönetici paneli.</h2>
 
                     <p>
-                        Yeni ödevler ekleyebilir ve mevcut
-                        ödevleri yönetebilirsin.
+                        Yeni ödevler ekleyebilir ve mevcut ödevleri yönetebilirsin.
                     </p>
 
                 </div>
@@ -168,23 +182,15 @@
             </div>
 
 
-
-            <!-- ÖDEV YÜKLEME -->
-
             <form id="assignmentForm" class="upload-form">
 
-                <h3>
-                    Yeni ödev ekle
-                </h3>
-
+                <h3>Yeni ödev ekle</h3>
 
                 <div class="form-row">
 
                     <div class="form-group">
 
-                        <label for="assignmentTitle">
-                            Ödev başlığı
-                        </label>
+                        <label for="assignmentTitle">Ödev başlığı</label>
 
                         <input
                             type="text"
@@ -198,9 +204,7 @@
 
                     <div class="form-group">
 
-                        <label for="assignmentCourse">
-                            Ders adı
-                        </label>
+                        <label for="assignmentCourse">Ders adı</label>
 
                         <input
                             type="text"
@@ -214,12 +218,9 @@
                 </div>
 
 
-
                 <div class="form-group">
 
-                    <label for="assignmentDescription">
-                        Açıklama
-                    </label>
+                    <label for="assignmentDescription">Açıklama</label>
 
                     <textarea
                         id="assignmentDescription"
@@ -230,12 +231,9 @@
                 </div>
 
 
-
                 <div class="form-group">
 
-                    <label for="assignmentFile">
-                        Ödev dosyası
-                    </label>
+                    <label for="assignmentFile">Ödev dosyası</label>
 
                     <input
                         type="file"
@@ -252,18 +250,12 @@
                 </div>
 
 
-
                 <button type="submit" class="upload-button">
-
                     <span>＋</span>
-
-                    Ödevi GitHub'a yükle
-
+                    Ödevi yükle
                 </button>
 
-
-                <p id="uploadMessage" class="upload-message"
-                   role="status"></p>
+                <p id="uploadMessage" class="upload-message" role="status"></p>
 
             </form>
 
@@ -272,52 +264,47 @@
     </main>
 
 
-
-    <!-- GITHUB TOKEN GİRİŞİ -->
+    <!-- ADMIN GİRİŞ PENCERESİ -->
 
     <div class="modal-backdrop" id="passwordModal" hidden>
 
         <div class="modal-card">
 
-            <button class="modal-close" id="closeModal">
-                ×
-            </button>
+            <button class="modal-close" id="closeModal">×</button>
 
-            <div class="lock-icon">
-                ♧
-            </div>
+            <div class="lock-icon">♧</div>
 
-            <p class="eyebrow green">
-                SIDEL • GÜVENLİ GİRİŞ
-            </p>
+            <p class="eyebrow green">SIDEL • GÜVENLİ GİRİŞ</p>
 
-            <h2>
-                Yönetici girişi.
-            </h2>
+            <h2>Yönetici girişi.</h2>
 
             <p>
-                GitHub erişim anahtarını girerek
-                yönetici paneline ulaşabilirsin.
+                E-posta adresin ve şifrenle yönetici paneline ulaşabilirsin.
             </p>
-
 
             <form id="passwordForm">
 
                 <input
-                    type="password"
-                    id="githubToken"
-                    placeholder="GitHub erişim anahtarın"
-                    autocomplete="off"
+                    type="email"
+                    id="adminEmail"
+                    placeholder="E-posta adresin"
+                    autocomplete="username"
                     required
                 >
 
-                <button type="submit" class="upload-button">
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Şifren"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" class="upload-button" id="loginButton">
                     Giriş yap
                 </button>
 
-                <p id="passwordError"
-                   class="password-error"
-                   role="status"></p>
+                <p id="passwordError" class="password-error" role="status"></p>
 
             </form>
 
@@ -326,33 +313,26 @@
     </div>
 
 
-
-    <!-- FOOTER -->
-
     <footer class="footer">
 
         <a class="brand" href="index.html">
             SIDEL<span>.</span>
         </a>
 
-        <p>
-            © 2026 — Merakla hazırlandı.
-        </p>
+        <p>© 2026 — Merakla hazırlandı.</p>
 
-        <a href="#" class="back-top">
-            Yukarı çık ↑
-        </a>
+        <a href="#" class="back-top">Yukarı çık ↑</a>
 
     </footer>
-
 
 </div>
 
 
 <script src="script.js"></script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script src="odevler.js"></script>
 
 </body>
-
 </html>

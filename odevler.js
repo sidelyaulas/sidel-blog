@@ -1,38 +1,32 @@
 /* =========================================
    SIDEL BLOG
-   GITHUB ÖDEV YÖNETİM SİSTEMİ
+   SUPABASE ÖDEV YÖNETİM SİSTEMİ
 ========================================= */
 
 
-/* GITHUB AYARLARI */
+/* SUPABASE AYARLARI */
 
-const GITHUB = {
+const SUPABASE_URL = "https://whvsjabjebbxjjtdfxcj.supabase.co";
 
-    owner: "sidelyaulas",
+const SUPABASE_KEY = "sb_publishable_YnjFlZ33yuh5I1IJwesHiQ_gw7cno9t";
 
-    repo: "sidel-blog",
-
-    branch: "main",
-
-    folder: "odev-dosyalari"
-
-};
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
 
-const API = `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}`;
-
-const MANIFEST = `${GITHUB.folder}/manifest.json`;
-
-const API_VERSION = "2026-03-10";
+/* GENEL AYARLAR */
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
-
-/* OTURUM */
-
-let githubToken = "";
+const STORAGE_BUCKET = "assignments";
 
 let isAdmin = false;
+
+let currentUser = null;
+
+let allAssignments = [];
 
 
 /* HTML ELEMENTLERİ */
@@ -41,9 +35,13 @@ const passwordModal = document.getElementById("passwordModal");
 
 const passwordForm = document.getElementById("passwordForm");
 
-const passwordInput = document.getElementById("githubToken");
-
 const passwordError = document.getElementById("passwordError");
+
+const adminEmail = document.getElementById("adminEmail");
+
+const adminPassword = document.getElementById("adminPassword");
+
+const loginButton = document.getElementById("loginButton");
 
 const adminPanel = document.getElementById("adminPanel");
 
@@ -53,313 +51,96 @@ const assignmentList = document.getElementById("assignmentList");
 
 const uploadMessage = document.getElementById("uploadMessage");
 
+const logoutButton = document.getElementById("logoutButton");
+
 
 /* =========================================
-   GITHUB API BAŞLIKLARI
+   YÖNETİCİ KONTROLÜ
 ========================================= */
 
-function getHeaders(token = "") {
+async function checkAdmin() {
 
-    const result = {
+    const { data, error } = await supabaseClient.rpc("is_admin");
 
-        "Accept": "application/vnd.github+json",
-
-        "X-GitHub-Api-Version": API_VERSION,
-
-        "Content-Type": "application/json"
-
-    };
-
-    if (token) {
-
-        result.Authorization = `Bearer ${token}`;
-
+    if (error) {
+        throw error;
     }
 
-    return result;
+    return data === true;
 
 }
 
 
 /* =========================================
-   GITHUB İSTEK FONKSİYONU
+   OTURUM KONTROLÜ
 ========================================= */
 
-async function githubRequest(url, options = {}, token = "") {
+async function initializeAuth() {
 
-    const response = await fetch(url, {
+    try {
 
-        ...options,
+        const { data, error } = await supabaseClient.auth.getSession();
 
-        cache: "no-store",
+        if (error) throw error;
 
-        headers: {
+        const session = data.session;
 
-            ...getHeaders(token),
+        if (!session) return;
 
-            ...(options.headers || {})
+        const admin = await checkAdmin();
+
+        if (admin) {
+
+            currentUser = session.user;
+
+            isAdmin = true;
+
+            adminPanel.hidden = false;
+
+        } else {
+
+            await supabaseClient.auth.signOut();
 
         }
-
-    });
-
-
-    const responseText = await response.text();
-
-    let data = {};
-
-    try {
-
-        data = responseText ? JSON.parse(responseText) : {};
-
-    } catch {
-
-        data = {};
-
-    }
-
-
-    if (!response.ok) {
-
-        const error = new Error(
-
-            data.message || `GitHub hatası: ${response.status}`
-
-        );
-
-        error.status = response.status;
-
-        throw error;
-
-    }
-
-    return data;
-
-}
-
-
-/* =========================================
-   DOSYA API URL'Sİ
-========================================= */
-
-function contentsUrl(path) {
-
-    const safePath = path
-
-        .split("/")
-
-        .map(encodeURIComponent)
-
-        .join("/");
-
-
-    return `${API}/contents/${safePath}`;
-
-}
-
-
-/* =========================================
-   BASE64 DÖNÜŞÜMÜ
-========================================= */
-
-function bytesToBase64(bytes) {
-
-    let binary = "";
-
-    const chunkSize = 32768;
-
-
-    for (let i = 0; i < bytes.length; i += chunkSize) {
-
-        const chunk = bytes.subarray(
-            i,
-            i + chunkSize
-        );
-
-        binary += String.fromCharCode(...chunk);
-
-    }
-
-
-    return btoa(binary);
-
-}
-
-
-function textToBase64(text) {
-
-    return bytesToBase64(
-
-        new TextEncoder().encode(text)
-
-    );
-
-}
-
-
-function base64ToText(content) {
-
-    const binary = atob(
-
-        content.replace(/\s/g, "")
-
-    );
-
-
-    const bytes = Uint8Array.from(
-
-        binary,
-
-        character => character.charCodeAt(0)
-
-    );
-
-
-    return new TextDecoder().decode(bytes);
-
-}
-
-
-/* =========================================
-   MANIFEST DOSYASINI GETİR
-========================================= */
-
-async function getManifest(token = "") {
-
-    try {
-
-        const data = await githubRequest(
-
-            `${contentsUrl(MANIFEST)}?ref=${encodeURIComponent(GITHUB.branch)}`,
-
-            {},
-
-            token
-
-        );
-
-
-        return {
-
-            items: JSON.parse(
-
-                base64ToText(data.content)
-
-            ),
-
-            sha: data.sha
-
-        };
 
     } catch (error) {
 
-        if (error.status === 404) {
-
-            return {
-
-                items: [],
-
-                sha: null
-
-            };
-
-        }
-
-        throw error;
+        console.error("Oturum kontrolü:", error);
 
     }
-
-}
-
-
-/* =========================================
-   MANIFEST DOSYASINI GÜNCELLE
-========================================= */
-
-async function updateManifest(items) {
-
-    const current = await getManifest(githubToken);
-
-
-    const payload = {
-
-        message: "SIDEL: Ödev arşivi güncellendi",
-
-        content: textToBase64(
-
-            JSON.stringify(items, null, 2)
-
-        ),
-
-        branch: GITHUB.branch
-
-    };
-
-
-    if (current.sha) {
-
-        payload.sha = current.sha;
-
-    }
-
-
-    await githubRequest(
-
-        contentsUrl(MANIFEST),
-
-        {
-
-            method: "PUT",
-
-            body: JSON.stringify(payload)
-
-        },
-
-        githubToken
-
-    );
 
 }
 
 
 /* =========================================
    KLAVYE KISAYOLU
+   CTRL + ALT + O
 ========================================= */
-
-// CTRL + ALT + O
 
 document.addEventListener("keydown", function(event) {
 
     if (
-
         event.ctrlKey &&
-
         event.altKey &&
-
         event.code === "KeyO"
-
     ) {
 
         event.preventDefault();
-
 
         if (!isAdmin) {
 
             passwordModal.hidden = false;
 
-            passwordInput.focus();
+            adminEmail.focus();
 
         } else {
 
             adminPanel.hidden = !adminPanel.hidden;
 
-
             if (!adminPanel.hidden) {
 
                 adminPanel.scrollIntoView({
-
                     behavior: "smooth"
-
                 });
 
             }
@@ -368,8 +149,6 @@ document.addEventListener("keydown", function(event) {
 
     }
 
-
-    // ESC ile giriş ekranını kapat.
 
     if (event.key === "Escape") {
 
@@ -381,63 +160,45 @@ document.addEventListener("keydown", function(event) {
 
 
 /* =========================================
-   GITHUB TOKEN İLE GİRİŞ
+   E-POSTA VE ŞİFREYLE GİRİŞ
 ========================================= */
 
 passwordForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
+    const email = adminEmail.value.trim();
 
-    const token = passwordInput.value.trim();
+    const password = adminPassword.value;
 
+    loginButton.disabled = true;
 
-    passwordError.textContent =
-        "GitHub bağlantısı kontrol ediliyor...";
-
+    passwordError.textContent = "Giriş kontrol ediliyor...";
 
     try {
 
-        if (
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
 
-            GITHUB.owner === "GITHUB_KULLANICI_ADIN" ||
+        if (error) throw error;
 
-            GITHUB.repo === "GITHUB_REPO_ADI"
+        const admin = await checkAdmin();
 
-        ) {
+        if (!admin) {
 
-            throw new Error(
-                "Önce GitHub kullanıcı adı ve repo bilgilerini düzenlemelisin."
-            );
+            await supabaseClient.auth.signOut();
+
+            throw new Error("Bu hesap yönetici yetkisine sahip değil.");
 
         }
 
-
-        // Token doğrulaması.
-
-        // Repo bilgisine erişebiliyorsa giriş kabul edilir.
-
-        await githubRequest(
-
-            API,
-
-            {},
-
-            token
-
-        );
-
-
-        // Token yalnızca sayfa açıkken bellekte tutulur.
-
-        // localStorage veya sessionStorage kullanılmaz.
-
-        githubToken = token;
+        currentUser = data.user;
 
         isAdmin = true;
 
-
-        passwordInput.value = "";
+        passwordForm.reset();
 
         passwordError.textContent = "";
 
@@ -445,21 +206,19 @@ passwordForm.addEventListener("submit", async function(event) {
 
         adminPanel.hidden = false;
 
-
         await renderAssignments();
 
-
         adminPanel.scrollIntoView({
-
             behavior: "smooth"
-
         });
-
 
     } catch (error) {
 
-        passwordError.textContent =
-            "Giriş başarısız: " + error.message;
+        passwordError.textContent = error.message;
+
+    } finally {
+
+        loginButton.disabled = false;
 
     }
 
@@ -492,15 +251,38 @@ passwordModal.addEventListener("click", event => {
    OTURUMU KAPAT
 ========================================= */
 
-document.getElementById("logoutButton").addEventListener("click", () => {
+logoutButton.addEventListener("click", async () => {
 
-    githubToken = "";
+    await supabaseClient.auth.signOut();
 
     isAdmin = false;
 
+    currentUser = null;
+
     adminPanel.hidden = true;
 
-    renderAssignments();
+    uploadMessage.textContent = "";
+
+    await renderAssignments();
+
+});
+
+
+/* =========================================
+   OTURUM DEĞİŞİKLİKLERİ
+========================================= */
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+    if (event === "SIGNED_OUT") {
+
+        isAdmin = false;
+
+        currentUser = null;
+
+        adminPanel.hidden = true;
+
+    }
 
 });
 
@@ -512,277 +294,12 @@ document.getElementById("logoutButton").addEventListener("click", () => {
 function safeFileName(name) {
 
     return name
-
         .normalize("NFD")
-
         .replace(/[\u0300-\u036f]/g, "")
-
         .replace(/[^a-zA-Z0-9._-]/g, "-")
-
         .replace(/-+/g, "-");
 
 }
-
-
-/* =========================================
-   DOSYAYI BASE64 OLARAK HAZIRLA
-========================================= */
-
-async function fileToBase64(file) {
-
-    const buffer = await file.arrayBuffer();
-
-    const bytes = new Uint8Array(buffer);
-
-    return bytesToBase64(bytes);
-
-}
-
-
-/* =========================================
-   GITHUB'A DOSYA YÜKLE
-========================================= */
-
-async function uploadToGitHub(file) {
-
-    const base64 = await fileToBase64(file);
-
-
-    const fileName =
-
-        Date.now() + "-" + safeFileName(file.name);
-
-
-    const path = `${GITHUB.folder}/${fileName}`;
-
-
-    const payload = {
-
-        message: `SIDEL: ${file.name} yüklendi`,
-
-        content: base64,
-
-        branch: GITHUB.branch
-
-    };
-
-
-    await githubRequest(
-
-        contentsUrl(path),
-
-        {
-
-            method: "PUT",
-
-            body: JSON.stringify(payload)
-
-        },
-
-        githubToken
-
-    );
-
-
-    return {
-
-        path: path,
-
-        fileName: file.name
-
-    };
-
-}
-
-
-/* =========================================
-   YENİ ÖDEV EKLE
-========================================= */
-
-assignmentForm.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-
-    if (!isAdmin || !githubToken) {
-
-        alert("Önce yönetici girişi yapmalısın.");
-
-        return;
-
-    }
-
-
-    const title = document
-
-        .getElementById("assignmentTitle")
-
-        .value.trim();
-
-
-    const course = document
-
-        .getElementById("assignmentCourse")
-
-        .value.trim();
-
-
-    const description = document
-
-        .getElementById("assignmentDescription")
-
-        .value.trim();
-
-
-    const fileInput = document.getElementById("assignmentFile");
-
-    const file = fileInput.files[0];
-
-
-    if (!file) {
-
-        uploadMessage.textContent = "Lütfen dosya seç.";
-
-        return;
-
-    }
-
-
-    const allowedExtensions =
-
-        /\.(pdf|doc|docx|ppt|pptx|xls|xlsx|txt|png|jpg|jpeg)$/i;
-
-
-    if (!allowedExtensions.test(file.name)) {
-
-        uploadMessage.textContent =
-            "Bu dosya türü desteklenmiyor.";
-
-        return;
-
-    }
-
-
-    if (file.size > MAX_FILE_SIZE) {
-
-        uploadMessage.textContent =
-            "Dosya boyutu 20 MB sınırını geçemez.";
-
-        return;
-
-    }
-
-
-    if (!title || !course) {
-
-        uploadMessage.textContent =
-            "Başlık ve ders adı zorunludur.";
-
-        return;
-
-    }
-
-
-    const submitButton = assignmentForm.querySelector(
-
-        'button[type="submit"]'
-
-    );
-
-
-    submitButton.disabled = true;
-
-
-    uploadMessage.textContent =
-        "Dosya GitHub'a yükleniyor...";
-
-
-    let uploadedFile = null;
-
-
-    try {
-
-        // 1. Dosyayı GitHub'a yükle.
-
-        uploadedFile = await uploadToGitHub(file);
-
-
-        // 2. Mevcut ödevleri getir.
-
-        const current = await getManifest(githubToken);
-
-
-        // 3. Yeni ödev bilgisini oluştur.
-
-        const newAssignment = {
-
-            id: crypto.randomUUID(),
-
-            title: title,
-
-            course: course,
-
-            description: description,
-
-            fileName: uploadedFile.fileName,
-
-            path: uploadedFile.path,
-
-            size: file.size,
-
-            createdAt: new Date().toISOString()
-
-        };
-
-
-        // 4. Manifest dosyasını güncelle.
-
-        await updateManifest([
-
-            ...current.items,
-
-            newAssignment
-
-        ]);
-
-
-        uploadMessage.textContent =
-            "Ödev başarıyla GitHub reposuna kaydedildi!";
-
-
-        assignmentForm.reset();
-
-
-        // 5. Ekrandaki listeyi yenile.
-
-        await renderAssignments();
-
-
-    } catch (error) {
-
-        console.error(error);
-
-
-        if (uploadedFile) {
-
-            uploadMessage.textContent =
-                "Dosya yüklendi ancak ödev listesi güncellenemedi: " +
-                error.message;
-
-        } else {
-
-            uploadMessage.textContent =
-                "Yükleme başarısız: " + error.message;
-
-        }
-
-    } finally {
-
-        submitButton.disabled = false;
-
-    }
-
-});
 
 
 /* =========================================
@@ -803,163 +320,186 @@ function formatFileSize(bytes) {
 
 
 /* =========================================
-   GITHUB'DAN ÖDEVLERİ GÖSTER
+   DOSYAYI SUPABASE'E YÜKLE
+========================================= */
+
+async function uploadFile(file) {
+
+    const fileName = Date.now() + "-" + safeFileName(file.name);
+
+    const filePath = fileName;
+
+    const { data, error } = await supabaseClient
+        .storage
+        .from(STORAGE_BUCKET)
+        .upload(filePath, file, {
+            cacheControl: "3600",
+            upsert: false
+        });
+
+    if (error) throw error;
+
+    return data.path;
+
+}
+
+
+/* =========================================
+   YENİ ÖDEV EKLE
+========================================= */
+
+assignmentForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!isAdmin) {
+
+        alert("Önce yönetici girişi yapmalısın.");
+
+        return;
+
+    }
+
+    const title = document.getElementById("assignmentTitle").value.trim();
+
+    const course = document.getElementById("assignmentCourse").value.trim();
+
+    const description = document.getElementById("assignmentDescription").value.trim();
+
+    const fileInput = document.getElementById("assignmentFile");
+
+    const file = fileInput.files[0];
+
+    if (!file) {
+
+        uploadMessage.textContent = "Lütfen dosya seç.";
+
+        return;
+
+    }
+
+    const allowedExtensions = /\.(pdf|doc|docx|ppt|pptx|xls|xlsx|txt|png|jpg|jpeg)$/i;
+
+    if (!allowedExtensions.test(file.name)) {
+
+        uploadMessage.textContent = "Bu dosya türü desteklenmiyor.";
+
+        return;
+
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+
+        uploadMessage.textContent = "Dosya boyutu 20 MB sınırını geçemez.";
+
+        return;
+
+    }
+
+    if (!title || !course) {
+
+        uploadMessage.textContent = "Başlık ve ders adı zorunludur.";
+
+        return;
+
+    }
+
+    const submitButton = assignmentForm.querySelector('button[type="submit"]');
+
+    submitButton.disabled = true;
+
+    uploadMessage.textContent = "Dosya Supabase'e yükleniyor...";
+
+    let uploadedPath = null;
+
+    try {
+
+        uploadedPath = await uploadFile(file);
+
+        const { error } = await supabaseClient
+            .from("assignments")
+            .insert({
+
+                title: title,
+
+                course: course,
+
+                description: description,
+
+                file_name: file.name,
+
+                file_path: uploadedPath,
+
+                file_size: file.size
+
+            });
+
+        if (error) throw error;
+
+        uploadMessage.textContent = "Ödev başarıyla kaydedildi!";
+
+        assignmentForm.reset();
+
+        await renderAssignments();
+
+    } catch (error) {
+
+        console.error(error);
+
+        if (uploadedPath) {
+
+            await supabaseClient
+                .storage
+                .from(STORAGE_BUCKET)
+                .remove([uploadedPath]);
+
+        }
+
+        uploadMessage.textContent = "Yükleme başarısız: " + error.message;
+
+    } finally {
+
+        submitButton.disabled = false;
+
+    }
+
+});
+
+
+/* =========================================
+   ÖDEVLERİ VERİTABANINDAN GETİR
 ========================================= */
 
 async function renderAssignments() {
 
     assignmentList.replaceChildren();
 
-
     try {
 
-        const data = await getManifest();
+        const { data, error } = await supabaseClient
+            .from("assignments")
+            .select("*")
+            .order("created_at", { ascending: false });
 
+        if (error) throw error;
 
-        const assignments = data.items.sort((a, b) => {
+        allAssignments = data || [];
 
-            return new Date(b.createdAt) - new Date(a.createdAt);
+        updateArchiveStats();
 
-        });
+        updateCourseFilter();
 
-
-        if (assignments.length === 0) {
-
-            showEmptyState();
-
-            return;
-
-        }
-
-
-        assignments.forEach(assignment => {
-
-            const card = document.createElement("article");
-
-            card.className = "assignment-card";
-
-
-            const category = document.createElement("span");
-
-            category.className = "assignment-category";
-
-            category.textContent = assignment.course;
-
-
-            const title = document.createElement("h3");
-
-            title.textContent = assignment.title;
-
-
-            const description = document.createElement("p");
-
-            description.textContent =
-
-                assignment.description ||
-
-                "Bu ödev için açıklama eklenmemiş.";
-
-
-            const date = document.createElement("span");
-
-            date.className = "assignment-date";
-
-
-            const formattedDate = new Intl.DateTimeFormat("tr-TR", {
-
-                dateStyle: "medium"
-
-            }).format(new Date(assignment.createdAt));
-
-
-            date.textContent =
-
-                formattedDate + " • " +
-
-                formatFileSize(assignment.size);
-
-
-            const download = document.createElement("a");
-
-
-            const rawPath = assignment.path
-
-                .split("/")
-
-                .map(encodeURIComponent)
-
-                .join("/");
-
-
-            download.href =
-
-                `https://raw.githubusercontent.com/${GITHUB.owner}/${GITHUB.repo}/${encodeURIComponent(GITHUB.branch)}/${rawPath}`;
-
-
-            download.className = "download-link";
-
-            download.textContent = "↓ Dosyayı indir";
-
-            download.target = "_blank";
-
-            download.rel = "noopener noreferrer";
-
-
-            card.append(
-
-                category,
-
-                title,
-
-                description,
-
-                date,
-
-                download
-
-            );
-
-
-            // Yalnızca yönetici oturumunda silme butonu göster.
-
-            if (isAdmin) {
-
-                const deleteButton = document.createElement("button");
-
-                deleteButton.className = "delete-button";
-
-                deleteButton.textContent = "Sil";
-
-
-                deleteButton.addEventListener("click", () => {
-
-                    deleteAssignment(assignment);
-
-                });
-
-
-                card.appendChild(deleteButton);
-
-            }
-
-
-            assignmentList.appendChild(card);
-
-        });
-
+        renderFilteredAssignments();
 
     } catch (error) {
 
         console.error(error);
 
-
         const message = document.createElement("p");
 
         message.className = "empty-state";
 
-        message.textContent =
-            "Ödevler yüklenemedi: " + error.message;
-
+        message.textContent = "Ödevler yüklenemedi: " + error.message;
 
         assignmentList.appendChild(message);
 
@@ -969,94 +509,322 @@ async function renderAssignments() {
 
 
 /* =========================================
-   ÖDEV SİL
+   İSTATİSTİKLER
 ========================================= */
 
-async function deleteAssignment(assignment) {
+function updateArchiveStats() {
 
-    if (!isAdmin || !githubToken) return;
+    const total = allAssignments.length;
 
-
-    const confirmed = confirm(
-
-        `"${assignment.title}" adlı ödevi silmek istediğine emin misin?`
-
+    const totalSize = allAssignments.reduce(
+        (sum, item) => sum + (Number(item.file_size) || 0),
+        0
     );
 
+    const courses = new Set(
+        allAssignments.map(item =>
+            (item.course || "").trim().toLocaleLowerCase("tr-TR")
+        )
+    );
 
-    if (!confirmed) return;
+    document.getElementById("statTotal").textContent = total;
+
+    document.getElementById("statSize").textContent =
+        formatFileSize(totalSize);
+
+    document.getElementById("statCourses").textContent =
+        courses.size;
+
+}
+
+
+/* =========================================
+   DERS FİLTRESİ
+========================================= */
+
+function updateCourseFilter() {
+
+    const filter = document.getElementById("courseFilter");
+
+    const selected = filter.value;
+
+    const courses = [
+        ...new Set(
+            allAssignments
+                .map(item => item.course)
+                .filter(Boolean)
+        )
+    ].sort((a, b) => a.localeCompare(b, "tr"));
+
+    filter.replaceChildren();
+
+    const allOption = document.createElement("option");
+
+    allOption.value = "";
+
+    allOption.textContent = "Bütün dersler";
+
+    filter.appendChild(allOption);
+
+    courses.forEach(course => {
+
+        const option = document.createElement("option");
+
+        option.value = course;
+
+        option.textContent = course;
+
+        filter.appendChild(option);
+
+    });
+
+    filter.value = courses.includes(selected) ? selected : "";
+
+}
+
+
+/* =========================================
+   ARAMA VE FİLTRELEME
+========================================= */
+
+function renderFilteredAssignments() {
+
+    const searchTerm = document
+        .getElementById("assignmentSearch")
+        .value
+        .trim()
+        .toLocaleLowerCase("tr-TR");
+
+    const selectedCourse =
+        document.getElementById("courseFilter").value;
+
+    const filtered = allAssignments.filter(item => {
+
+        const searchable = [
+            item.title || "",
+            item.course || "",
+            item.description || ""
+        ]
+        .join(" ")
+        .toLocaleLowerCase("tr-TR");
+
+        return searchable.includes(searchTerm) &&
+            (!selectedCourse || item.course === selectedCourse);
+
+    });
+
+    assignmentList.replaceChildren();
+
+    if (filtered.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty-state";
+
+        const title = document.createElement("h3");
+
+        title.textContent = allAssignments.length
+            ? "Aramana uygun ödev bulunamadı."
+            : "Henüz ödev eklenmemiş.";
+
+        const description = document.createElement("p");
+
+        description.textContent = allAssignments.length
+            ? "Arama kelimesini veya ders filtresini değiştirebilirsin."
+            : "Yeni çalışmalar eklendikçe burada görünecek.";
+
+        empty.append(title, description);
+
+        assignmentList.appendChild(empty);
+
+        return;
+
+    }
+
+
+    filtered.forEach(assignment => {
+
+        const card = document.createElement("article");
+
+        card.className = "assignment-card";
+
+
+        // DERS
+
+        const category = document.createElement("span");
+
+        category.className = "assignment-category";
+
+        category.textContent = assignment.course;
+
+
+        // BAŞLIK
+
+        const title = document.createElement("h3");
+
+        title.textContent = assignment.title;
+
+
+        // AÇIKLAMA
+
+        const description = document.createElement("p");
+
+        description.textContent =
+            assignment.description || "Bu ödev için açıklama eklenmemiş.";
+
+
+        // TARİH
+
+        const date = document.createElement("span");
+
+        date.className = "assignment-date";
+
+        const formattedDate = new Intl.DateTimeFormat("tr-TR", {
+            dateStyle: "medium"
+        }).format(new Date(assignment.created_at));
+
+        date.textContent =
+            formattedDate + " • " + formatFileSize(assignment.file_size);
+
+
+        // İNDİRME
+
+        const download = document.createElement("a");
+
+        const { data: fileData } = supabaseClient
+            .storage
+            .from(STORAGE_BUCKET)
+            .getPublicUrl(assignment.file_path);
+
+        download.href = fileData.publicUrl;
+
+        download.className = "download-link";
+
+        download.textContent = "↓ Dosyayı indir";
+
+        download.target = "_blank";
+
+        download.rel = "noopener noreferrer";
+
+
+        card.append(
+            category,
+            title,
+            description,
+            date,
+            download
+        );
+
+
+        // YÖNETİCİ BUTONLARI
+
+        if (isAdmin) {
+
+            const editButton = document.createElement("button");
+
+            editButton.type = "button";
+
+            editButton.className = "edit-button";
+
+            editButton.textContent = "Düzenle";
+
+            editButton.addEventListener("click", () => {
+                editAssignment(assignment);
+            });
+
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.type = "button";
+
+            deleteButton.className = "delete-button";
+
+            deleteButton.textContent = "Sil";
+
+            deleteButton.addEventListener("click", () => {
+                deleteAssignment(assignment);
+            });
+
+
+            card.append(editButton, deleteButton);
+
+        }
+
+
+        assignmentList.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================================
+   ÖDEV DÜZENLE
+========================================= */
+
+async function editAssignment(assignment) {
+
+    if (!isAdmin) return;
+
+    const title = prompt(
+        "Ödev başlığı:",
+        assignment.title
+    );
+
+    if (title === null) return;
+
+
+    const course = prompt(
+        "Ders adı:",
+        assignment.course
+    );
+
+    if (course === null) return;
+
+
+    const description = prompt(
+        "Açıklama:",
+        assignment.description || ""
+    );
+
+    if (description === null) return;
+
+
+    if (!title.trim() || !course.trim()) {
+
+        alert("Başlık ve ders adı boş bırakılamaz.");
+
+        return;
+
+    }
 
 
     try {
 
-        // Önce dosyanın GitHub SHA bilgisini al.
+        const { error } = await supabaseClient
+            .from("assignments")
+            .update({
 
-        const fileData = await githubRequest(
+                title: title.trim(),
 
-            `${contentsUrl(assignment.path)}?ref=${encodeURIComponent(GITHUB.branch)}`,
+                course: course.trim(),
 
-            {},
+                description: description.trim()
 
-            githubToken
+            })
+            .eq("id", assignment.id);
 
-        );
-
-
-        // Önce manifest listesinden kaldır.
-
-        const current = await getManifest(githubToken);
-
-
-        const updated = current.items.filter(item => {
-
-            return item.path !== assignment.path;
-
-        });
-
-
-        await updateManifest(updated);
-
-
-        // Ardından fiziksel dosyayı GitHub reposundan sil.
-
-        await githubRequest(
-
-            contentsUrl(assignment.path),
-
-            {
-
-                method: "DELETE",
-
-                body: JSON.stringify({
-
-                    message: `SIDEL: ${assignment.fileName} silindi`,
-
-                    sha: fileData.sha,
-
-                    branch: GITHUB.branch
-
-                })
-
-            },
-
-            githubToken
-
-        );
-
+        if (error) throw error;
 
         await renderAssignments();
 
-
-        alert("Ödev başarıyla silindi.");
+        alert("Ödev bilgileri güncellendi.");
 
     } catch (error) {
 
         console.error(error);
 
-        alert(
-            "Silme işlemi sırasında hata oluştu: " +
-            error.message
-        );
+        alert("Düzenleme başarısız: " + error.message);
 
     }
 
@@ -1064,46 +832,69 @@ async function deleteAssignment(assignment) {
 
 
 /* =========================================
-   BOŞ ARŞİV
+   ARAMA VE FİLTRE OLAYLARI
 ========================================= */
 
-function showEmptyState() {
-
-    const empty = document.createElement("div");
-
-    empty.className = "empty-state";
+document
+    .getElementById("assignmentSearch")
+    .addEventListener("input", renderFilteredAssignments);
 
 
-    const icon = document.createElement("div");
-
-    icon.className = "empty-icon";
-
-    icon.textContent = "♧";
+document
+    .getElementById("courseFilter")
+    .addEventListener("change", renderFilteredAssignments);
 
 
-    const title = document.createElement("h3");
+/* =========================================
+   ÖDEV SİL
+========================================= */
 
-    title.textContent = "Henüz ödev eklenmemiş.";
+async function deleteAssignment(assignment) {
 
+    if (!isAdmin) return;
 
-    const description = document.createElement("p");
-
-    description.textContent =
-        "Yeni çalışmalar eklendikçe burada görünecek.";
-
-
-    empty.append(
-
-        icon,
-
-        title,
-
-        description
-
+    const confirmed = confirm(
+        `"${assignment.title}" adlı ödevi silmek istediğine emin misin?`
     );
 
+    if (!confirmed) return;
 
-    assignmentList.appendChild(empty);
+    try {
+
+        const { error } = await supabaseClient
+            .from("assignments")
+            .delete()
+            .eq("id", assignment.id);
+
+        if (error) throw error;
+
+
+        const { error: storageError } = await supabaseClient
+            .storage
+            .from(STORAGE_BUCKET)
+            .remove([assignment.file_path]);
+
+        if (storageError) {
+
+            console.error("Dosya silinemedi:", storageError);
+
+            alert("Ödev kaydı silindi ancak dosya depolama alanında kaldı.");
+
+        } else {
+
+            alert("Ödev başarıyla silindi.");
+
+        }
+
+        await renderAssignments();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Silme işlemi başarısız: " + error.message);
+
+    }
 
 }
 
@@ -1112,4 +903,13 @@ function showEmptyState() {
    SAYFA AÇILDIĞINDA
 ========================================= */
 
-renderAssignments();
+async function startApplication() {
+
+    await initializeAuth();
+
+    await renderAssignments();
+
+}
+
+
+startApplication();
